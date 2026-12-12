@@ -3,8 +3,8 @@ package com.bouncingelf10.tla.mixin;
 import com.bouncingelf10.tla.TabAnimator;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.PlayerTabOverlay;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.scores.Objective;
@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(PlayerTabOverlay.class)
 public class PlayerTabOverlayMixin {
 	@Unique private static final String FILL = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V";
-	@Unique private static final String RENDER = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/world/scores/Scoreboard;Lnet/minecraft/world/scores/Objective;)V";
+	@Unique private static final String RENDER = "extractContents(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/world/scores/Scoreboard;Lnet/minecraft/world/scores/Objective;)V";
 
 	@Unique
 	private static int tla$tint(int color) {
@@ -83,8 +83,8 @@ public class PlayerTabOverlayMixin {
 	}
 
 	@WrapOperation(method = {"extractPingIcon", "extractTablistHearts"}, require = 1,
-			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
-	private void tla$fadeSprites(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int x, int y, int w, int h, Operation<Void> original) {
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+	private void tla$fadeSprites(GuiGraphicsExtractor graphics, GuiPipeline pipeline, Identifier sprite, int x, int y, int w, int h, Operation<Void> original) {
 		TabAnimator a = TabAnimator.drawing;
 		float alpha = a == null ? 1 : a.alpha();
 		if (alpha >= 1) original.call(graphics, pipeline, sprite, x, y, w, h);

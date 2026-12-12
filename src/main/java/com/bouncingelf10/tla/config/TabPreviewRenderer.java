@@ -6,8 +6,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -55,7 +55,7 @@ public class TabPreviewRenderer implements ImageRenderer {
 		graphics.pose().scale(scale, scale);
 
 		graphics.fillGradient(0, 0, W, H, 0xFF78A7FF, 0xFFC3D9FF);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR, (W - 182) / 2, H - 23, 182, 22);
+		graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR, (W - 182) / 2, H - 23, 182, 22);
 
 		if (animator.update(open)) {
 			graphics.pose().pushMatrix();
@@ -93,7 +93,7 @@ public class TabPreviewRenderer implements ImageRenderer {
 			UUID uuid = UUID.nameUUIDFromBytes(NAMES[i].getBytes(StandardCharsets.UTF_8));
 			PlayerFaceExtractor.extractRenderState(g, DefaultPlayerSkin.get(uuid).body().texturePath(), left, rowY, 8, true, NAMES[i].equals("Dinnerbone"), animator.tint(0xFFFFFFFF));
 			g.text(font, Component.literal(NAMES[i]), left + 9, rowY, animator.tint(0xFFFFFFFF));
-			g.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("icon/ping_" + PINGS[i]), left + rowWidth - 11, rowY, 10, 8, animator.alpha());
+			g.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("icon/ping_" + PINGS[i]), left + rowWidth - 11, rowY, 10, 8, animator.alpha());
 		}
 		animator.endRow(g.pose());
 
