@@ -36,7 +36,7 @@ dependencies {
 
 publishMods {
 	file = remapJar.archiveFile
-	changelog = "Initial release"
+	changelog = "fixed crash when the config file has a wrong easing or direction, fixed tab list staying open in toggle mode when joining another world"
 	type = STABLE
 	modLoaders.add("fabric")
 
