@@ -61,6 +61,18 @@ public class TlaConfig {
 	@SerialEntry public boolean blurEnabled = false;
 	@SerialEntry public int blurStrength = 5;
 
+	public static void load() {
+		HANDLER.load();
+		// gson leaves an enum null when the file has a name it doesn't know
+		TlaConfig config = HANDLER.instance(), defaults = new TlaConfig();
+		if (config.keyBehaviour == null) config.keyBehaviour = defaults.keyBehaviour;
+		if (config.openEasing == null) config.openEasing = defaults.openEasing;
+		if (config.closeEasing == null) config.closeEasing = defaults.closeEasing;
+		if (config.scaleAxis == null) config.scaleAxis = defaults.scaleAxis;
+		if (config.slideDirection == null) config.slideDirection = defaults.slideDirection;
+		if (config.rowDirection == null) config.rowDirection = defaults.rowDirection;
+	}
+
 	public TlaConfig copy() {
 		return GSON.fromJson(GSON.toJson(this), TlaConfig.class);
 	}
