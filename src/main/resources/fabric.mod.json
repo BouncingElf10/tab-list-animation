@@ -29,7 +29,7 @@
 		"minecraft": "1.20.1",
 		"java": ">=17",
 		"fabric-api": "*",
-		"timelesslib": ">=2.0.1-",
+		"timelesslib": ">=2.0.3-",
 		"yet_another_config_lib_v3": ">=3.6.0"
 	},
 	"suggests": {
