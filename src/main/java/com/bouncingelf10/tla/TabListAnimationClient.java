@@ -2,6 +2,7 @@ package com.bouncingelf10.tla;
 
 import com.bouncingelf10.tla.config.TlaConfig;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.resources.ResourceLocation;
 
 import org.slf4j.Logger;
@@ -13,7 +14,8 @@ public class TabListAnimationClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		TlaConfig.HANDLER.load();
+		TlaConfig.load();
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> TabAnimator.HUD.reset());
 	}
 
 	public static ResourceLocation id(String path) {
